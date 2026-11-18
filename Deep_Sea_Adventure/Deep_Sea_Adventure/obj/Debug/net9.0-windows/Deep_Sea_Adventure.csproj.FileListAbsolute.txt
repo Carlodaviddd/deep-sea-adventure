@@ -1,0 +1,17 @@
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\bin\Debug\net9.0-windows\Deep_Sea_Adventure.exe
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\bin\Debug\net9.0-windows\Deep_Sea_Adventure.deps.json
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\bin\Debug\net9.0-windows\Deep_Sea_Adventure.runtimeconfig.json
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\bin\Debug\net9.0-windows\Deep_Sea_Adventure.dll
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\bin\Debug\net9.0-windows\Deep_Sea_Adventure.pdb
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.DeepSeaAdventure.resources
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.csproj.GenerateResource.cache
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.AssemblyInfoInputs.cache
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.AssemblyInfo.cs
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.csproj.CoreCompileInputs.cache
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.sourcelink.json
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.dll
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\refint\Deep_Sea_Adventure.dll
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.pdb
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\Deep_Sea_Adventure.genruntimeconfig.cache
+C:\Users\Carlo David\OneDrive\Documents\GitHub\deep-sea-adventure\Deep_Sea_Adventure\Deep_Sea_Adventure\obj\Debug\net9.0-windows\ref\Deep_Sea_Adventure.dll

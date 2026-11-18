@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "Deep_Sea_Adventure/1.0.0": {
+        "runtime": {
+          "Deep_Sea_Adventure.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Deep_Sea_Adventure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
