@@ -31,7 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DeepSeaAdventure));
             panel1 = new Panel();
             panel4 = new Panel();
-            panel11 = new Panel();
+            mainPanel = new Panel();
             panel18 = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
             label11lbl_Username3 = new Label();
@@ -131,7 +131,7 @@
             pictureBox1 = new PictureBox();
             panel1.SuspendLayout();
             panel4.SuspendLayout();
-            panel11.SuspendLayout();
+            mainPanel.SuspendLayout();
             panel18.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)hexagon_8).BeginInit();
@@ -221,7 +221,7 @@
             // 
             // panel4
             // 
-            panel4.Controls.Add(panel11);
+            panel4.Controls.Add(mainPanel);
             panel4.Controls.Add(pictureBox18);
             panel4.Controls.Add(pictureBox17);
             panel4.Controls.Add(pictureBox16);
@@ -244,56 +244,56 @@
             panel4.Size = new Size(1233, 711);
             panel4.TabIndex = 3;
             // 
-            // panel11
+            // mainPanel
             // 
-            panel11.BackColor = Color.FromArgb(0, 192, 192);
-            panel11.BackgroundImageLayout = ImageLayout.Stretch;
-            panel11.Controls.Add(panel18);
-            panel11.Controls.Add(hexagon_8);
-            panel11.Controls.Add(hexagon_7);
-            panel11.Controls.Add(hexagon_6);
-            panel11.Controls.Add(hexagon_5);
-            panel11.Controls.Add(hexagon_4);
-            panel11.Controls.Add(hexagon_3);
-            panel11.Controls.Add(hexagon_2);
-            panel11.Controls.Add(hexagon_1);
-            panel11.Controls.Add(pentagon_8);
-            panel11.Controls.Add(pentagon_6);
-            panel11.Controls.Add(pentagon_5);
-            panel11.Controls.Add(pentagon_4);
-            panel11.Controls.Add(pentagon_3);
-            panel11.Controls.Add(pentagon_2);
-            panel11.Controls.Add(pentagon_7);
-            panel11.Controls.Add(square_8);
-            panel11.Controls.Add(square_7);
-            panel11.Controls.Add(pentagon_1);
-            panel11.Controls.Add(square_6);
-            panel11.Controls.Add(square_4);
-            panel11.Controls.Add(square_2);
-            panel11.Controls.Add(square_3);
-            panel11.Controls.Add(square_5);
-            panel11.Controls.Add(square_1);
-            panel11.Controls.Add(triangle_7);
-            panel11.Controls.Add(triangle_6);
-            panel11.Controls.Add(triangle_5);
-            panel11.Controls.Add(triangle_8);
-            panel11.Controls.Add(triangle_4);
-            panel11.Controls.Add(triangle_3);
-            panel11.Controls.Add(triangle_2);
-            panel11.Controls.Add(triangle_1);
-            panel11.Controls.Add(btn_Roll);
-            panel11.Controls.Add(panel12);
-            panel11.Controls.Add(panel13);
-            panel11.Controls.Add(panel14);
-            panel11.Controls.Add(panel15);
-            panel11.Controls.Add(panel16);
-            panel11.Controls.Add(panel17);
-            panel11.Controls.Add(submarine);
-            panel11.Dock = DockStyle.Fill;
-            panel11.Location = new Point(0, 0);
-            panel11.Name = "panel11";
-            panel11.Size = new Size(1233, 711);
-            panel11.TabIndex = 15;
+            mainPanel.BackColor = Color.FromArgb(0, 192, 192);
+            mainPanel.BackgroundImageLayout = ImageLayout.Stretch;
+            mainPanel.Controls.Add(panel18);
+            mainPanel.Controls.Add(hexagon_8);
+            mainPanel.Controls.Add(hexagon_7);
+            mainPanel.Controls.Add(hexagon_6);
+            mainPanel.Controls.Add(hexagon_5);
+            mainPanel.Controls.Add(hexagon_4);
+            mainPanel.Controls.Add(hexagon_3);
+            mainPanel.Controls.Add(hexagon_2);
+            mainPanel.Controls.Add(hexagon_1);
+            mainPanel.Controls.Add(pentagon_8);
+            mainPanel.Controls.Add(pentagon_6);
+            mainPanel.Controls.Add(pentagon_5);
+            mainPanel.Controls.Add(pentagon_4);
+            mainPanel.Controls.Add(pentagon_3);
+            mainPanel.Controls.Add(pentagon_2);
+            mainPanel.Controls.Add(pentagon_7);
+            mainPanel.Controls.Add(square_8);
+            mainPanel.Controls.Add(square_7);
+            mainPanel.Controls.Add(pentagon_1);
+            mainPanel.Controls.Add(square_6);
+            mainPanel.Controls.Add(square_4);
+            mainPanel.Controls.Add(square_2);
+            mainPanel.Controls.Add(square_3);
+            mainPanel.Controls.Add(square_5);
+            mainPanel.Controls.Add(square_1);
+            mainPanel.Controls.Add(triangle_7);
+            mainPanel.Controls.Add(triangle_6);
+            mainPanel.Controls.Add(triangle_5);
+            mainPanel.Controls.Add(triangle_8);
+            mainPanel.Controls.Add(triangle_4);
+            mainPanel.Controls.Add(triangle_3);
+            mainPanel.Controls.Add(triangle_2);
+            mainPanel.Controls.Add(triangle_1);
+            mainPanel.Controls.Add(btn_Roll);
+            mainPanel.Controls.Add(panel12);
+            mainPanel.Controls.Add(panel13);
+            mainPanel.Controls.Add(panel14);
+            mainPanel.Controls.Add(panel15);
+            mainPanel.Controls.Add(panel16);
+            mainPanel.Controls.Add(panel17);
+            mainPanel.Controls.Add(submarine);
+            mainPanel.Dock = DockStyle.Fill;
+            mainPanel.Location = new Point(0, 0);
+            mainPanel.Name = "mainPanel";
+            mainPanel.Size = new Size(1233, 711);
+            mainPanel.TabIndex = 15;
             // 
             // panel18
             // 
@@ -793,6 +793,7 @@
             btn_Roll.TabIndex = 7;
             btn_Roll.Text = "Roll";
             btn_Roll.UseVisualStyleBackColor = false;
+            btn_Roll.Click += btn_Roll_Click;
             // 
             // panel12
             // 
@@ -1355,7 +1356,7 @@
             Text = "Deep Sea Adventure";
             panel1.ResumeLayout(false);
             panel4.ResumeLayout(false);
-            panel11.ResumeLayout(false);
+            mainPanel.ResumeLayout(false);
             panel18.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
@@ -1472,7 +1473,7 @@
         private PictureBox pictureBox13;
         private PictureBox pictureBox12;
         private PictureBox pictureBox11;
-        private Panel panel11;
+        private Panel mainPanel;
         private PictureBox hexagon_8;
         private PictureBox hexagon_7;
         private PictureBox hexagon_6;
