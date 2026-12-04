@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="player2_Score.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="hexagon_8.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="hexagon_8.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -752,6 +758,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="hexagon_7.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="hexagon_7.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAATsAAAFGCAYAAAAVYDjYAAAABGdBTUEAALGPC/xhBQAAkzpJREFUeF7t
@@ -1386,6 +1395,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="hexagon_6.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="hexagon_6.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAATsAAAFGCAYAAAAVYDjYAAAABGdBTUEAALGPC/xhBQAAkzpJREFUeF7t
@@ -2020,6 +2032,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="hexagon_5.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="hexagon_5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAATsAAAFGCAYAAAAVYDjYAAAABGdBTUEAALGPC/xhBQAAkzpJREFUeF7t
@@ -2654,6 +2669,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="hexagon_4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="hexagon_4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAATsAAAFGCAYAAAAVYDjYAAAABGdBTUEAALGPC/xhBQAAkzpJREFUeF7t
@@ -3288,6 +3306,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="hexagon_3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="hexagon_3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAATsAAAFGCAYAAAAVYDjYAAAABGdBTUEAALGPC/xhBQAAkzpJREFUeF7t
@@ -3922,6 +3943,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="hexagon_2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="hexagon_2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAATsAAAFGCAYAAAAVYDjYAAAABGdBTUEAALGPC/xhBQAAkzpJREFUeF7t
@@ -4556,6 +4580,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="hexagon_1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="hexagon_1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAATsAAAFGCAYAAAAVYDjYAAAABGdBTUEAALGPC/xhBQAAkzpJREFUeF7t
@@ -5190,6 +5217,9 @@
         Kf8/dBBR58V6Q8gAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="pentagon_8.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_8.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -5809,6 +5839,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="pentagon_6.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_6.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -6428,6 +6461,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="pentagon_5.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -7047,6 +7083,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="pentagon_4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -7666,6 +7705,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="pentagon_3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -8285,6 +8327,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="pentagon_2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -8904,6 +8949,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="pentagon_7.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_7.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -9523,6 +9571,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="square_8.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_8.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -9886,6 +9937,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="square_7.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_7.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -10249,6 +10303,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="pentagon_1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pentagon_1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAT0AAAFYCAYAAAAhoit0AAAABGdBTUEAALGPC/xhBQAAj9RJREFUeF7t
@@ -10868,6 +10925,9 @@
         ZsyYMWPnamYXbcyYMWObyAypG1tTMzecMWPGjG1++/8BirYChixcEeMAAAAASUVORK5CYII=
 </value>
   </data>
+  <metadata name="square_6.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_6.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -11231,6 +11291,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="square_4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -11594,6 +11657,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="square_2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -11957,6 +12023,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="square_3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -12320,6 +12389,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="square_5.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -12683,6 +12755,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="square_1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="square_1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAU0AAAFhCAYAAAD0nviJAAAABGdBTUEAALGPC/xhBQAAU7dJREFUeF7t
@@ -13046,6 +13121,9 @@
         YSX+P3sNJLgEj675AAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_7.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_7.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -13348,6 +13426,9 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_6.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_6.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -13650,6 +13731,9 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_5.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -13952,6 +14036,9 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_8.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_8.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -14254,6 +14341,9 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -14556,6 +14646,9 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -14858,6 +14951,9 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -15160,6 +15256,9 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="triangle_1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="triangle_1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAS0AAAFRCAYAAAAhA/tUAAAABGdBTUEAALGPC/xhBQAARWJJREFUeF7t
@@ -15462,6 +15561,12 @@
         12bRAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="btn_Roll.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="die_2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="die_2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAYAAADL1t+KAAAABGdBTUEAALGPC/xhBQAAYMZJREFUeF7t
@@ -15881,6 +15986,9 @@
         RU5ErkJggg==
 </value>
   </data>
+  <metadata name="die_1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="die_1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAYAAADL1t+KAAAABGdBTUEAALGPC/xhBQAAYMZJREFUeF7t
@@ -16300,6 +16408,12 @@
         RU5ErkJggg==
 </value>
   </data>
+  <metadata name="lbl_Oxygen.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="label9.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="pictureBox29.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAOEAAAImCAYAAAClwe1fAAAABGdBTUEAALGPC/xhBQAA/8dJREFUeF7s
@@ -27043,6 +27157,9 @@
         dlTgSQtjjDHGGGOMHaV4QccYOwL9Dxe7XZDCkQOiAAAAAElFTkSuQmCC
 </value>
   </data>
+  <metadata name="submarine.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <data name="submarine.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAjMAAAG7CAYAAAA2WRTqAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
