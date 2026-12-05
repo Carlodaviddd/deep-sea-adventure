@@ -24,8 +24,8 @@ namespace Deep_Sea_Adventure
 
         private void btn_Roll_Click(object sender, EventArgs e)
         {
-            int roll1 = rng.Next(1, 7);
-            int roll2 = rng.Next(1, 7);
+            int roll1 = rng.Next(1, 4);
+            int roll2 = rng.Next(1, 4);
 
             die_1.Image = diceImages[roll1 - 1];
             die_2.Image = diceImages[roll2 - 1];
@@ -33,8 +33,8 @@ namespace Deep_Sea_Adventure
 
         private void btnRoll_Click(object sender, EventArgs e)
         {
-            int roll1 = rng.Next(1, 7);
-            int roll2 = rng.Next(1, 7);
+            int roll1 = rng.Next(1, 4);
+            int roll2 = rng.Next(1, 4);
 
             die_1.Image = diceImages[roll1 - 1];
             die_2.Image = diceImages[roll2 - 1];
