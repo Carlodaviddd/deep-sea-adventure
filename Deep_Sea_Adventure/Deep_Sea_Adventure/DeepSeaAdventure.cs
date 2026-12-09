@@ -10,10 +10,10 @@ namespace Deep_Sea_Adventure
 
         public DeepSeaAdventure()
         {
-
             InitializeComponent();
             LoadDiceImages();
 
+            var scores = SavedScores.Scores;
         }
 
         private void LoadDiceImages()
