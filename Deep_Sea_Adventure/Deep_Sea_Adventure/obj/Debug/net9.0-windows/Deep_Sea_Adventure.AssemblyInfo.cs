@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Deep_Sea_Adventure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5435a87ae6532286a6b7f0f375e4e793f77b37c6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c780ce48af2613af667e02359c89f205804fdd2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Deep_Sea_Adventure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Deep_Sea_Adventure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

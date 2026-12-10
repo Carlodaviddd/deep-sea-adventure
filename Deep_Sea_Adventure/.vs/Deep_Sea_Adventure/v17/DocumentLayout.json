@@ -7,12 +7,12 @@
       "RelativeMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|solutionrelative:deep_sea_adventure\\deepseaadventure.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|c:\\users\\carlo david\\onedrive\\documents\\github\\deep-sea-adventure\\deep_sea_adventure\\deep_sea_adventure\\deepseaadventure.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|C:\\Users\\Carlo David\\OneDrive\\Documents\\GitHub\\deep-sea-adventure\\Deep_Sea_Adventure\\deep_sea_adventure\\deepseaadventure.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|solutionrelative:deep_sea_adventure\\deepseaadventure.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|c:\\users\\carlo david\\onedrive\\documents\\github\\deep-sea-adventure\\deep_sea_adventure\\deep_sea_adventure\\deepseaadventure.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|solutionrelative:deep_sea_adventure\\deepseaadventure.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|c:\\users\\carlo david\\onedrive\\documents\\github\\deep-sea-adventure\\deep_sea_adventure\\deep_sea_adventure\\dicemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E6919408-3038-4442-B170-907225C12519}|Deep_Sea_Adventure\\Deep_Sea_Adventure.csproj|solutionrelative:deep_sea_adventure\\dicemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,14 +31,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "DeepSeaAdventure.Designer.cs",
-              "DocumentMoniker": "C:\\Users\\Carlo David\\OneDrive\\Documents\\GitHub\\deep-sea-adventure\\Deep_Sea_Adventure\\Deep_Sea_Adventure\\DeepSeaAdventure.Designer.cs",
-              "RelativeDocumentMoniker": "Deep_Sea_Adventure\\DeepSeaAdventure.Designer.cs",
-              "ToolTip": "C:\\Users\\Carlo David\\OneDrive\\Documents\\GitHub\\deep-sea-adventure\\Deep_Sea_Adventure\\Deep_Sea_Adventure\\DeepSeaAdventure.Designer.cs",
-              "RelativeToolTip": "Deep_Sea_Adventure\\DeepSeaAdventure.Designer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "DiceManager.cs",
+              "DocumentMoniker": "C:\\Users\\Carlo David\\OneDrive\\Documents\\GitHub\\deep-sea-adventure\\Deep_Sea_Adventure\\Deep_Sea_Adventure\\DiceManager.cs",
+              "RelativeDocumentMoniker": "Deep_Sea_Adventure\\DiceManager.cs",
+              "ToolTip": "C:\\Users\\Carlo David\\OneDrive\\Documents\\GitHub\\deep-sea-adventure\\Deep_Sea_Adventure\\Deep_Sea_Adventure\\DiceManager.cs",
+              "RelativeToolTip": "Deep_Sea_Adventure\\DiceManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T19:26:35.015Z",
+              "WhenOpened": "2026-12-10T16:11:36.903Z",
               "EditorCaption": ""
             },
             {
@@ -49,7 +49,7 @@
               "RelativeDocumentMoniker": "Deep_Sea_Adventure\\DeepSeaAdventure.cs",
               "ToolTip": "C:\\Users\\Carlo David\\OneDrive\\Documents\\GitHub\\deep-sea-adventure\\Deep_Sea_Adventure\\Deep_Sea_Adventure\\DeepSeaAdventure.cs",
               "RelativeToolTip": "Deep_Sea_Adventure\\DeepSeaAdventure.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAowCIAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAANsAAAAAAAAAAAAAAPsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T03:37:44.317Z",
               "EditorCaption": ""
