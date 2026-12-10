@@ -9,9 +9,8 @@ namespace Deep_Sea_Adventure
         private DiceManager diceManager;
         private int lastDiceTotal;
 
-        // Player movement
-        private int[] playerPositions = new int[4] { 0, 0, 0, 0 };
-        private int currentPlayer = 0;
+        // Turns and player positions
+        private Game game;
 
         // Number of players and usernames
         private int numberOfPlayers;
@@ -36,6 +35,7 @@ namespace Deep_Sea_Adventure
                 return;
             }
 
+            game = new Game(playerNames.Take(numberOfPlayers));
             diceManager = new DiceManager(die_1, die_2);
 
             SetupBoardTiles();
@@ -48,7 +48,7 @@ namespace Deep_Sea_Adventure
         {
             lastDiceTotal = diceManager.RollDice();
 
-            string currentPlayerName = playerNames[currentPlayer];
+            string currentPlayerName = game.CurrentPlayer.Name;
 
             MessageBox.Show(
                 currentPlayerName + " rolled " + lastDiceTotal + "!",
@@ -59,12 +59,7 @@ namespace Deep_Sea_Adventure
             MoveCurrentPlayer(lastDiceTotal);
 
             // Switch to the next player
-            currentPlayer++;
-
-            if (currentPlayer >= numberOfPlayers)
-            {
-                currentPlayer = 0;
-            }
+            game.NextTurn();
         }
         #endregion
 
@@ -197,43 +192,10 @@ namespace Deep_Sea_Adventure
         {
             Panel[] players = GetPlayerPanels();
 
-            int currentPosition = playerPositions[currentPlayer];
+            game.MoveCurrentPlayer(steps);
 
-            int movementCount = 0;
-
-            while (movementCount < steps)
-            {
-                currentPosition++;
-
-                // Check if another player occupies this tile
-                bool occupied = false;
-
-                for (int i = 0; i < numberOfPlayers; i++)
-                {
-                    if (i != currentPlayer &&
-                        playerPositions[i] == currentPosition)
-                    {
-                        occupied = true;
-                        break;
-                    }
-                }
-
-                // Occupied tiles do not count as movement
-                if (!occupied)
-                {
-                    movementCount++;
-                }
-
-                // Stop at the deepest tile
-                if (currentPosition >= 32)
-                {
-                    currentPosition = 32;
-                    break;
-                }
-            }
-
-            // Save the player's new position
-            playerPositions[currentPlayer] = currentPosition;
+            int currentPlayer = game.CurrentPlayerIndex;
+            int currentPosition = game.CurrentPlayer.Position;
 
             // Move the player's panel
             if (currentPosition == 0)
