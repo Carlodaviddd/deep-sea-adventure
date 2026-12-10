@@ -56,14 +56,18 @@ namespace Deep_Sea_Adventure
             lastDiceTotal = diceManager.RollDice();
 
             string currentPlayerName = game.CurrentPlayer.Name;
+            int steps = game.StepsFor(lastDiceTotal);
+            string message = currentPlayerName + " rolled " + lastDiceTotal + "!";
 
-            MessageBox.Show(
-                currentPlayerName + " rolled " + lastDiceTotal + "!",
-                "Dice Result"
-            );
+            if (game.CurrentPlayer.CarriedWeight > 0)
+            {
+                message += "\nCarrying " + game.CurrentPlayer.CarriedWeight + " treasure, so moves " + steps + ".";
+            }
+
+            MessageBox.Show(message, "Dice Result");
 
             // Move the current player
-            MoveCurrentPlayer(lastDiceTotal);
+            MoveCurrentPlayer(steps);
 
             TreasureHunt();
 

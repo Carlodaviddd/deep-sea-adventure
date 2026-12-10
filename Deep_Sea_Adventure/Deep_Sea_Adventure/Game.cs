@@ -35,6 +35,12 @@ namespace Deep_Sea_Adventure
             Oxygen = Math.Max(0, Oxygen - CurrentPlayer.CarriedWeight);
         }
 
+        // Carried treasure slows the diver down, possibly to a standstill
+        public int StepsFor(int roll)
+        {
+            return Math.Max(0, roll - CurrentPlayer.CarriedWeight);
+        }
+
         public void MoveCurrentPlayer(int steps)
         {
             int position = CurrentPlayer.Position;
