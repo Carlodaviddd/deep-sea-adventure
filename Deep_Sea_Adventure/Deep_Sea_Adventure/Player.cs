@@ -7,6 +7,11 @@ namespace Deep_Sea_Adventure
         // 0 is the submarine, 1 and up are the board tiles
         public int Position { get; set; }
 
+        // Treasures being carried back to the submarine
+        public List<Treasure> Treasures { get; } = new();
+
+        public int CarriedWeight => Treasures.Sum(t => t.Weight);
+
         public Player(string name)
         {
             Name = name;

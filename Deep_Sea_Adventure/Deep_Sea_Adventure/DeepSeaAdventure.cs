@@ -46,6 +46,9 @@ namespace Deep_Sea_Adventure
         #region DICE ROLL BUTTON
         private void btn_Roll_Click(object sender, EventArgs e)
         {
+            game.UseOxygen();
+            lbl_Oxygen.Text = game.Oxygen.ToString();
+
             lastDiceTotal = diceManager.RollDice();
 
             string currentPlayerName = game.CurrentPlayer.Name;
