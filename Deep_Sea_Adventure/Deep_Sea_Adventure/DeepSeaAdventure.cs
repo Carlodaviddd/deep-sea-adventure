@@ -17,6 +17,9 @@ namespace Deep_Sea_Adventure
         private bool setupCancelled = false;
         private string[] playerNames = new string[4];
 
+        // Where each piece waits on the submarine
+        private Point[] startSpots;
+
         // All 32 board tiles in movement order
         private PictureBox[] boardTiles;
 
@@ -44,6 +47,7 @@ namespace Deep_Sea_Adventure
 
             SetupBoardTiles();
             MakePlayerPanelsTransparent();
+            startSpots = GetPlayerPanels().Select(p => p.Location).ToArray();
         }
         #endregion
 
@@ -52,6 +56,12 @@ namespace Deep_Sea_Adventure
         {
             game.UseOxygen();
             lbl_Oxygen.Text = game.Oxygen.ToString();
+
+            if (game.CanTurnBack &&
+                Ask(game.CurrentPlayer.Name + ", turn back toward the submarine?", "Direction"))
+            {
+                game.TurnBack();
+            }
 
             lastDiceTotal = diceManager.RollDice();
 
@@ -70,6 +80,19 @@ namespace Deep_Sea_Adventure
             MoveCurrentPlayer(steps);
 
             TreasureHunt();
+
+            if (game.CurrentPlayer.IsBack)
+            {
+                MessageBox.Show(currentPlayerName + " made it back to the submarine!", "Safe");
+            }
+
+            // Rounds are not built yet, so the game stops here
+            if (game.EveryoneBack)
+            {
+                btn_Roll.Enabled = false;
+                MessageBox.Show("Everyone is back on the submarine.", "Dive Over");
+                return;
+            }
 
             // Switch to the next player
             game.NextTurn();
@@ -92,7 +115,7 @@ namespace Deep_Sea_Adventure
 
             if (treasure != null)
             {
-                if (Ask($"{player.Name}, pick up this {shapeNames[treasure.Level - 1]} treasure?"))
+                if (Ask($"{player.Name}, pick up this {shapeNames[treasure.Level - 1]} treasure?", "Treasure"))
                 {
                     game.PickUpTreasure();
                     ShowTile(position);
@@ -104,7 +127,7 @@ namespace Deep_Sea_Adventure
             // On a blank tile: offer to drop one treasure, asking once per shape
             foreach (var group in player.Treasures.GroupBy(t => t.Level).ToList())
             {
-                if (Ask($"{player.Name}, drop a {shapeNames[group.Key - 1]} treasure here?"))
+                if (Ask($"{player.Name}, drop a {shapeNames[group.Key - 1]} treasure here?", "Treasure"))
                 {
                     game.DropTreasure(group.Last());
                     ShowTile(position);
@@ -113,11 +136,11 @@ namespace Deep_Sea_Adventure
             }
         }
 
-        private static bool Ask(string question)
+        private static bool Ask(string question, string title)
         {
             return MessageBox.Show(
                 question,
-                "Treasure",
+                title,
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question
             ) == DialogResult.Yes;
@@ -277,7 +300,7 @@ namespace Deep_Sea_Adventure
             // Move the player's panel
             if (currentPosition == 0)
             {
-                players[currentPlayer].Location = submarine.Location;
+                players[currentPlayer].Location = startSpots[currentPlayer];
             }
             else
             {

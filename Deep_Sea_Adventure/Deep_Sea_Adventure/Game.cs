@@ -29,6 +29,19 @@ namespace Deep_Sea_Adventure
         // 0 for Player 1, 1 for Player 2, and so on
         public int CurrentPlayerIndex => currentPlayerIndex;
 
+        public bool EveryoneBack => players.All(p => p.IsBack);
+
+        // A diver can change direction only once per dive
+        public bool CanTurnBack => !CurrentPlayer.TurnedBack && CurrentPlayer.Position > 0;
+
+        public void TurnBack()
+        {
+            if (CanTurnBack)
+            {
+                CurrentPlayer.TurnedBack = true;
+            }
+        }
+
         // Called at the start of a turn, before the dice are rolled
         public void UseOxygen()
         {
@@ -46,9 +59,18 @@ namespace Deep_Sea_Adventure
             int position = CurrentPlayer.Position;
             int movementCount = 0;
 
+            int direction = CurrentPlayer.TurnedBack ? -1 : 1;
+
             while (movementCount < steps)
             {
-                position++;
+                position += direction;
+
+                // Reached the submarine, no exact roll needed
+                if (position <= 0)
+                {
+                    position = 0;
+                    break;
+                }
 
                 // Occupied tiles do not count as movement
                 if (!IsOccupied(position))
@@ -102,9 +124,14 @@ namespace Deep_Sea_Adventure
             }
         }
 
+        // Skips divers who are already back on the submarine
         public void NextTurn()
         {
-            currentPlayerIndex = (currentPlayerIndex + 1) % players.Count;
+            do
+            {
+                currentPlayerIndex = (currentPlayerIndex + 1) % players.Count;
+            }
+            while (CurrentPlayer.IsBack && !EveryoneBack);
         }
 
         // 8 tiles per level, 2 of each value, shuffled within the level
