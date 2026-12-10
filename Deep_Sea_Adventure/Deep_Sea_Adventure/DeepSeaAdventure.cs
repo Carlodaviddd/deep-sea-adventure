@@ -19,6 +19,10 @@ namespace Deep_Sea_Adventure
 
         // All 32 board tiles in movement order
         private PictureBox[] boardTiles;
+
+        // Shape name and picture for each treasure level
+        private readonly string[] shapeNames = { "triangle", "square", "pentagon", "hexagon" };
+        private readonly Image?[] levelImages = new Image?[4];
         #endregion
 
         #region CONSTRUCTOR
@@ -61,8 +65,68 @@ namespace Deep_Sea_Adventure
             // Move the current player
             MoveCurrentPlayer(lastDiceTotal);
 
+            TreasureHunt();
+
             // Switch to the next player
             game.NextTurn();
+        }
+        #endregion
+
+        #region TREASURE HUNT
+        private void TreasureHunt()
+        {
+            Player player = game.CurrentPlayer;
+            int position = player.Position;
+
+            // Nothing to pick up or drop on the submarine
+            if (position == 0)
+            {
+                return;
+            }
+
+            Treasure? treasure = game.TreasureAt(position);
+
+            if (treasure != null)
+            {
+                if (Ask($"{player.Name}, pick up this {shapeNames[treasure.Level - 1]} treasure?"))
+                {
+                    game.PickUpTreasure();
+                    ShowTile(position);
+                }
+
+                return;
+            }
+
+            // On a blank tile: offer to drop one treasure, asking once per shape
+            foreach (var group in player.Treasures.GroupBy(t => t.Level).ToList())
+            {
+                if (Ask($"{player.Name}, drop a {shapeNames[group.Key - 1]} treasure here?"))
+                {
+                    game.DropTreasure(group.Last());
+                    ShowTile(position);
+                    return;
+                }
+            }
+        }
+
+        private static bool Ask(string question)
+        {
+            return MessageBox.Show(
+                question,
+                "Treasure",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            ) == DialogResult.Yes;
+        }
+
+        // Shows the shape on a tile, or an empty outline if it is blank
+        private void ShowTile(int position)
+        {
+            PictureBox tile = boardTiles[position - 1];
+            Treasure? treasure = game.TreasureAt(position);
+
+            tile.Image = treasure == null ? null : levelImages[treasure.Level - 1];
+            tile.BorderStyle = treasure == null ? BorderStyle.FixedSingle : BorderStyle.None;
         }
         #endregion
 
@@ -164,6 +228,12 @@ namespace Deep_Sea_Adventure
                 hexagon_1, hexagon_2, hexagon_3, hexagon_4,
                 hexagon_5, hexagon_6, hexagon_7, hexagon_8
             };
+
+            // Remember each shape so it can be put back after a drop
+            for (int level = 0; level < 4; level++)
+            {
+                levelImages[level] = boardTiles[level * 8].Image;
+            }
         }
         #endregion
 

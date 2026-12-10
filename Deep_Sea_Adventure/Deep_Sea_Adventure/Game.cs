@@ -8,6 +8,9 @@ namespace Deep_Sea_Adventure
         private readonly List<Player> players = new();
         private int currentPlayerIndex = 0;
 
+        // One entry per tile, null means the tile is blank
+        private readonly Treasure?[] board = new Treasure?[LastTile];
+
         // Shared by all players
         public int Oxygen { get; private set; } = StartingOxygen;
 
@@ -17,6 +20,8 @@ namespace Deep_Sea_Adventure
             {
                 players.Add(new Player(name));
             }
+
+            FillBoard();
         }
 
         public Player CurrentPlayer => players[currentPlayerIndex];
@@ -56,9 +61,61 @@ namespace Deep_Sea_Adventure
             CurrentPlayer.Position = position;
         }
 
+        // Returns null on the submarine and on blank tiles
+        public Treasure? TreasureAt(int position)
+        {
+            return position == 0 ? null : board[position - 1];
+        }
+
+        public void PickUpTreasure()
+        {
+            Treasure? treasure = TreasureAt(CurrentPlayer.Position);
+
+            if (treasure == null)
+            {
+                return;
+            }
+
+            CurrentPlayer.Treasures.Add(treasure);
+            board[CurrentPlayer.Position - 1] = null;
+        }
+
+        // Only works on a blank tile
+        public void DropTreasure(Treasure treasure)
+        {
+            int position = CurrentPlayer.Position;
+
+            if (position == 0 || board[position - 1] != null)
+            {
+                return;
+            }
+
+            if (CurrentPlayer.Treasures.Remove(treasure))
+            {
+                board[position - 1] = treasure;
+            }
+        }
+
         public void NextTurn()
         {
             currentPlayerIndex = (currentPlayerIndex + 1) % players.Count;
+        }
+
+        // 8 tiles per level, 2 of each value, shuffled within the level
+        private void FillBoard()
+        {
+            for (int level = 0; level < 4; level++)
+            {
+                var values = Enumerable.Range(level * 4, 4).ToList();
+                values.AddRange(values.ToList());
+
+                int[] shuffled = values.OrderBy(v => Random.Shared.Next()).ToArray();
+
+                for (int i = 0; i < shuffled.Length; i++)
+                {
+                    board[level * 8 + i] = new Treasure(shuffled[i]);
+                }
+            }
         }
 
         // True if another player is on this tile
