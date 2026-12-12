@@ -18,6 +18,9 @@ namespace Deep_Sea_Adventure
         // Players in the order they got back to the submarine this dive
         private readonly List<Player> returnOrder = new();
 
+        // Treasure lost by divers who did not make it back, waiting to be stacked
+        private readonly List<Treasure> sunken = new();
+
         // Who took the first turn of the current dive
         private int diveStarterIndex = 0;
 
@@ -137,7 +140,16 @@ namespace Deep_Sea_Adventure
                 return;
             }
 
-            CurrentPlayer.Treasures.Add(treasure);
+            // A stack is picked up as its separate treasures
+            if (treasure.IsStack)
+            {
+                CurrentPlayer.Treasures.AddRange(treasure.Parts);
+            }
+            else
+            {
+                CurrentPlayer.Treasures.Add(treasure);
+            }
+
             board[CurrentPlayer.Position - 1] = null;
         }
 
@@ -173,7 +185,11 @@ namespace Deep_Sea_Adventure
                 }
                 else
                 {
-                    results.Add(new DiveResult(player, false, new List<Treasure>()));
+                    // Their treasure sinks to the end of the line
+                    var lost = player.Treasures.ToList();
+                    sunken.AddRange(lost);
+                    player.Treasures.Clear();
+                    results.Add(new DiveResult(player, false, lost));
                 }
             }
 
@@ -185,6 +201,16 @@ namespace Deep_Sea_Adventure
         {
             // Blank tiles are removed and the line closes up
             board = board.Where(t => t != null).ToList();
+
+            // Lost treasure lands at the end of the line, up to 3 per tile
+            var shuffled = sunken.OrderBy(t => Random.Shared.Next()).ToList();
+
+            for (int i = 0; i < shuffled.Count; i += 3)
+            {
+                board.Add(new Treasure(shuffled.Skip(i).Take(3)));
+            }
+
+            sunken.Clear();
 
             foreach (Player player in players)
             {

@@ -116,7 +116,7 @@ namespace Deep_Sea_Adventure
                 }
                 else
                 {
-                    lines.Add(result.Player.Name + ": did not make it back");
+                    lines.Add(result.Player.Name + ": did not make it back, lost " + result.Brought.Count + " treasure(s)");
                 }
             }
 
@@ -193,7 +193,11 @@ namespace Deep_Sea_Adventure
 
             if (treasure != null)
             {
-                if (Ask($"{player.Name}, pick up this {shapeNames[treasure.Level - 1]} treasure?", "Treasure"))
+                string what = treasure.IsStack
+                    ? "stack of " + treasure.Parts.Count + " sunken treasures"
+                    : shapeNames[treasure.Level - 1] + " treasure";
+
+                if (Ask($"{player.Name}, pick up this {what}?", "Treasure"))
                 {
                     game.PickUpTreasure();
                     ShowTile(position);
@@ -230,10 +234,53 @@ namespace Deep_Sea_Adventure
             PictureBox tile = boardTiles[position - 1];
             Treasure? treasure = game.TreasureAt(position);
 
-            tile.Image = treasure == null ? null : levelImages[treasure.Level - 1];
+            tile.Image = treasure == null ? null : ImageFor(treasure);
             tile.BorderStyle = treasure == null ? BorderStyle.FixedSingle : BorderStyle.None;
         }
         #endregion
+
+        // A stack looks like the deepest shape with its size written on it
+        private Image? ImageFor(Treasure treasure)
+        {
+            if (!treasure.IsStack)
+            {
+                return levelImages[treasure.Level - 1];
+            }
+
+            Image? baseImage = levelImages[3];
+
+            if (baseImage == null)
+            {
+                return null;
+            }
+
+            var picture = new Bitmap(baseImage);
+
+            string label = "x" + treasure.Parts.Count;
+
+            using (Graphics g = Graphics.FromImage(picture))
+            {
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+
+                // Shrink the text until it fits inside the shape
+                float size = picture.Height / 2f;
+                Font font = new Font("Segoe UI", size, FontStyle.Bold, GraphicsUnit.Pixel);
+
+                while (size > 6 && g.MeasureString(label, font).Width > picture.Width * 0.7f)
+                {
+                    font.Dispose();
+                    size -= 2;
+                    font = new Font("Segoe UI", size, FontStyle.Bold, GraphicsUnit.Pixel);
+                }
+
+                var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+                g.DrawString(label, font, Brushes.White,
+                    new RectangleF(0, 0, picture.Width, picture.Height), format);
+                font.Dispose();
+            }
+
+            return picture;
+        }
 
         #region PLAYER SETUP
         private void SetupPlayers()
