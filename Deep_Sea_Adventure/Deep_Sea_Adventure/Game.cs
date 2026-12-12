@@ -5,14 +5,29 @@ namespace Deep_Sea_Adventure
 
     public class Game
     {
-        private const int LastTile = 32;
+        private const int TileCount = 32;
         private const int StartingOxygen = 25;
+        public const int TotalDives = 3;
 
         private readonly List<Player> players = new();
         private int currentPlayerIndex = 0;
 
         // One entry per tile, null means the tile is blank
-        private readonly Treasure?[] board = new Treasure?[LastTile];
+        private List<Treasure?> board = new();
+
+        // Players in the order they got back to the submarine this dive
+        private readonly List<Player> returnOrder = new();
+
+        // Who took the first turn of the current dive
+        private int diveStarterIndex = 0;
+
+        // Position of the last tile; blank tiles are removed between dives
+        private int LastTile => board.Count;
+
+        // 1 for the first dive, up to TotalDives
+        public int DiveNumber { get; private set; } = 1;
+
+        public bool IsLastDive => DiveNumber >= TotalDives;
 
         // Shared by all players
         public int Oxygen { get; private set; } = StartingOxygen;
@@ -100,6 +115,11 @@ namespace Deep_Sea_Adventure
             }
 
             CurrentPlayer.Position = position;
+
+            if (CurrentPlayer.IsBack && !returnOrder.Contains(CurrentPlayer))
+            {
+                returnOrder.Add(CurrentPlayer);
+            }
         }
 
         // Returns null on the submarine and on blank tiles
@@ -160,6 +180,32 @@ namespace Deep_Sea_Adventure
             return results;
         }
 
+        // Resets everything for the next dive; the last diver back goes first
+        public void StartNextDive()
+        {
+            // Blank tiles are removed and the line closes up
+            board = board.Where(t => t != null).ToList();
+
+            foreach (Player player in players)
+            {
+                player.Position = 0;
+                player.TurnedBack = false;
+            }
+
+            Oxygen = StartingOxygen;
+            LastTurn = false;
+            DiveNumber++;
+
+            // If nobody made it back, the same player starts again
+            if (returnOrder.Count > 0)
+            {
+                diveStarterIndex = players.IndexOf(returnOrder[^1]);
+            }
+
+            returnOrder.Clear();
+            currentPlayerIndex = diveStarterIndex;
+        }
+
         // Skips divers who are already back on the submarine
         public void NextTurn()
         {
@@ -169,6 +215,8 @@ namespace Deep_Sea_Adventure
             }
             while (CurrentPlayer.IsBack && !EveryoneBack);
         }
+
+        public int BoardLength => board.Count;
 
         // 8 tiles per level, 2 of each value, shuffled within the level
         private void FillBoard()
@@ -182,7 +230,7 @@ namespace Deep_Sea_Adventure
 
                 for (int i = 0; i < shuffled.Length; i++)
                 {
-                    board[level * 8 + i] = new Treasure(shuffled[i]);
+                    board.Add(new Treasure(shuffled[i]));
                 }
             }
         }

@@ -122,9 +122,48 @@ namespace Deep_Sea_Adventure
 
             ShowScores();
 
-            // Rounds are not built yet, so the game stops here
-            btn_Roll.Enabled = false;
-            MessageBox.Show(reason + "\n\n" + string.Join("\n", lines), "Dive Over");
+            string summary = reason + "\n\n" + string.Join("\n", lines);
+
+            if (game.IsLastDive)
+            {
+                // Picking the winner is not built yet
+                btn_Roll.Enabled = false;
+                MessageBox.Show(summary + "\n\nThat was the last dive.", "Dive Over");
+                return;
+            }
+
+            MessageBox.Show(summary, "Dive " + game.DiveNumber + " Over");
+
+            game.StartNextDive();
+            ResetBoardForNewDive();
+
+            MessageBox.Show(
+                "Dive " + game.DiveNumber + " of " + Game.TotalDives + " begins.\n" +
+                game.CurrentPlayer.Name + " goes first.",
+                "Next Dive");
+        }
+
+        // Puts the pieces back on the submarine and redraws the shorter line
+        private void ResetBoardForNewDive()
+        {
+            Panel[] panels = GetPlayerPanels();
+
+            for (int i = 0; i < game.Players.Count; i++)
+            {
+                panels[i].Location = startSpots[i];
+            }
+
+            for (int i = 0; i < boardTiles.Length; i++)
+            {
+                boardTiles[i].Visible = i < game.BoardLength;
+
+                if (i < game.BoardLength)
+                {
+                    ShowTile(i + 1);
+                }
+            }
+
+            lbl_Oxygen.Text = game.Oxygen.ToString();
         }
 
         private void ShowScores()
