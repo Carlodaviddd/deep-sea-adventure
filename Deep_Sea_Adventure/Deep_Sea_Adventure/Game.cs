@@ -1,5 +1,8 @@
 namespace Deep_Sea_Adventure
 {
+    // What happened to one diver in a dive
+    public record DiveResult(Player Player, bool MadeIt, List<Treasure> Brought);
+
     public class Game
     {
         private const int LastTile = 32;
@@ -29,6 +32,11 @@ namespace Deep_Sea_Adventure
         // 0 for Player 1, 1 for Player 2, and so on
         public int CurrentPlayerIndex => currentPlayerIndex;
 
+        public IReadOnlyList<Player> Players => players;
+
+        // True once the air has run out; the current turn is the last of the dive
+        public bool LastTurn { get; private set; }
+
         public bool EveryoneBack => players.All(p => p.IsBack);
 
         // A diver can change direction only once per dive
@@ -46,6 +54,11 @@ namespace Deep_Sea_Adventure
         public void UseOxygen()
         {
             Oxygen = Math.Max(0, Oxygen - CurrentPlayer.CarriedWeight);
+
+            if (Oxygen == 0)
+            {
+                LastTurn = true;
+            }
         }
 
         // Carried treasure slows the diver down, possibly to a standstill
@@ -122,6 +135,29 @@ namespace Deep_Sea_Adventure
             {
                 board[position - 1] = treasure;
             }
+        }
+
+        // Divers who made it back keep their treasure and score it
+        public List<DiveResult> EndDive()
+        {
+            var results = new List<DiveResult>();
+
+            foreach (Player player in players)
+            {
+                if (player.IsBack)
+                {
+                    var brought = player.Treasures.ToList();
+                    player.Kept.AddRange(brought);
+                    player.Treasures.Clear();
+                    results.Add(new DiveResult(player, true, brought));
+                }
+                else
+                {
+                    results.Add(new DiveResult(player, false, new List<Treasure>()));
+                }
+            }
+
+            return results;
         }
 
         // Skips divers who are already back on the submarine

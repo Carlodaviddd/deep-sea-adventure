@@ -13,6 +13,11 @@ namespace Deep_Sea_Adventure
         // Safe on the submarine for the rest of the dive
         public bool IsBack => TurnedBack && Position == 0;
 
+        // Treasures brought back to the submarine in earlier dives
+        public List<Treasure> Kept { get; } = new();
+
+        public int Score => Kept.Sum(t => t.Value);
+
         // Treasures being carried back to the submarine
         public List<Treasure> Treasures { get; } = new();
 

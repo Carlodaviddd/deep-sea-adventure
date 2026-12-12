@@ -86,16 +86,55 @@ namespace Deep_Sea_Adventure
                 MessageBox.Show(currentPlayerName + " made it back to the submarine!", "Safe");
             }
 
-            // Rounds are not built yet, so the game stops here
-            if (game.EveryoneBack)
+            if (game.EveryoneBack || game.LastTurn)
             {
-                btn_Roll.Enabled = false;
-                MessageBox.Show("Everyone is back on the submarine.", "Dive Over");
+                EndDive();
                 return;
             }
 
             // Switch to the next player
             game.NextTurn();
+        }
+        #endregion
+
+        #region END OF DIVE
+        private void EndDive()
+        {
+            string reason = game.EveryoneBack
+                ? "Everyone is back on the submarine."
+                : "The air ran out.";
+
+            var lines = new List<string>();
+
+            foreach (DiveResult result in game.EndDive())
+            {
+                if (result.MadeIt)
+                {
+                    int points = result.Brought.Sum(t => t.Value);
+                    lines.Add(result.Player.Name + ": brought back " + result.Brought.Count +
+                              " treasure(s), +" + points + " points (total " + result.Player.Score + ")");
+                }
+                else
+                {
+                    lines.Add(result.Player.Name + ": did not make it back");
+                }
+            }
+
+            ShowScores();
+
+            // Rounds are not built yet, so the game stops here
+            btn_Roll.Enabled = false;
+            MessageBox.Show(reason + "\n\n" + string.Join("\n", lines), "Dive Over");
+        }
+
+        private void ShowScores()
+        {
+            Label[] labels = { player1_Score, player2_Score, player3_Score, player4_Score };
+
+            for (int i = 0; i < game.Players.Count; i++)
+            {
+                labels[i].Text = game.Players[i].Score.ToString();
+            }
         }
         #endregion
 
