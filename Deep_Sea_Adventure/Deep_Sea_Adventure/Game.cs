@@ -196,6 +196,36 @@ namespace Deep_Sea_Adventure
             return results;
         }
 
+        // Best first: by score, then by most treasures of the highest levels
+        public List<Player> Standings()
+        {
+            var order = players.ToList();
+            order.Sort((a, b) => Compare(b, a));
+            return order;
+        }
+
+        // More than one player means the game is a draw between them
+        public List<Player> Winners()
+        {
+            Player best = Standings()[0];
+            return players.Where(p => Compare(p, best) == 0).ToList();
+        }
+
+        // Positive if a ranks above b, 0 if they are completely tied
+        private static int Compare(Player a, Player b)
+        {
+            int result = a.Score.CompareTo(b.Score);
+
+            // Tie on score: compare level 4 treasures, then 3, 2 and 1
+            for (int level = 4; level >= 1 && result == 0; level--)
+            {
+                result = a.Kept.Count(t => t.Level == level)
+                    .CompareTo(b.Kept.Count(t => t.Level == level));
+            }
+
+            return result;
+        }
+
         // Resets everything for the next dive; the last diver back goes first
         public void StartNextDive()
         {

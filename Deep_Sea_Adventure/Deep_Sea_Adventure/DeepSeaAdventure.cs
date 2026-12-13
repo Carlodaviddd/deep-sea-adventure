@@ -97,6 +97,33 @@ namespace Deep_Sea_Adventure
         }
         #endregion
 
+        #region START OVER
+        // Asks for the players again and deals a new game; false if cancelled
+        private bool StartNewGame()
+        {
+            setupCancelled = false;
+            SetupPlayers();
+
+            if (setupCancelled)
+            {
+                return false;
+            }
+
+            game = new Game(playerNames.Take(numberOfPlayers));
+            ResetBoardForNewDive();
+
+            Label[] scoreLabels = { player1_Score, player2_Score, player3_Score, player4_Score };
+
+            foreach (Label label in scoreLabels)
+            {
+                label.Text = "0";
+            }
+
+            btn_Roll.Enabled = true;
+            return true;
+        }
+        #endregion
+
         #region END OF DIVE
         private void EndDive()
         {
@@ -126,9 +153,9 @@ namespace Deep_Sea_Adventure
 
             if (game.IsLastDive)
             {
-                // Picking the winner is not built yet
                 btn_Roll.Enabled = false;
-                MessageBox.Show(summary + "\n\nThat was the last dive.", "Dive Over");
+                MessageBox.Show(summary, "Dive " + game.DiveNumber + " Over");
+                ShowWinner();
                 return;
             }
 
@@ -143,12 +170,52 @@ namespace Deep_Sea_Adventure
                 "Next Dive");
         }
 
+        // Announces the winner and lists every player's final score
+        private void ShowWinner()
+        {
+            List<Player> winners = game.Winners();
+
+            string headline = winners.Count == 1
+                ? winners[0].Name + " wins the game!"
+                : "It's a draw between " + string.Join(" and ", winners.Select(p => p.Name)) + "!";
+
+            var lines = new List<string>();
+            List<Player> standings = game.Standings();
+
+            for (int i = 0; i < standings.Count; i++)
+            {
+                Player player = standings[i];
+                lines.Add((i + 1) + ". " + player.Name + ": " + player.Score + " points, " +
+                          player.Kept.Count + " treasure(s)");
+            }
+
+            var startOver = new TaskDialogButton("Start Over");
+            var page = new TaskDialogPage
+            {
+                Caption = "Game Over",
+                Heading = headline,
+                Text = "Final scores:\n" + string.Join("\n", lines),
+                Buttons = { startOver, TaskDialogButton.Close },
+                AllowCancel = true
+            };
+
+            // Cancelling the player questions brings this popup back
+            while (TaskDialog.ShowDialog(this, page) == startOver)
+            {
+                if (StartNewGame())
+                {
+                    return;
+                }
+            }
+        }
+
         // Puts the pieces back on the submarine and redraws the shorter line
         private void ResetBoardForNewDive()
         {
             Panel[] panels = GetPlayerPanels();
 
-            for (int i = 0; i < game.Players.Count; i++)
+            // All four, in case the last game had more players than this one
+            for (int i = 0; i < panels.Length; i++)
             {
                 panels[i].Location = startSpots[i];
             }
