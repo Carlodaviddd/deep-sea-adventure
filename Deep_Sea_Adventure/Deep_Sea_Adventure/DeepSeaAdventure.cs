@@ -9,23 +9,30 @@ namespace Deep_Sea_Adventure
         private DiceManager diceManager;
         private int lastDiceTotal;
 
-        // Player movement
-        private int[] playerPositions = new int[4] { 0, 0, 0, 0 };
-        private int currentPlayer = 0;
+        // Turns and player positions
+        private Game game;
 
         // Number of players and usernames
         private int numberOfPlayers;
         private bool setupCancelled = false;
         private string[] playerNames = new string[4];
 
+        // Where each piece waits on the submarine
+        private Point[] startSpots;
+
         // All 32 board tiles in movement order
         private PictureBox[] boardTiles;
+
+        // Shape name and picture for each treasure level
+        private readonly string[] shapeNames = { "triangle", "square", "pentagon", "hexagon" };
+        private readonly Image?[] levelImages = new Image?[4];
         #endregion
 
         #region CONSTRUCTOR
         public DeepSeaAdventure()
         {
             InitializeComponent();
+            var scores = SavedScores.Scores;
 
             SetupPlayers();
 
@@ -35,37 +42,312 @@ namespace Deep_Sea_Adventure
                 return;
             }
 
+            game = new Game(playerNames.Take(numberOfPlayers));
             diceManager = new DiceManager(die_1, die_2);
 
             SetupBoardTiles();
             MakePlayerPanelsTransparent();
+            startSpots = GetPlayerPanels().Select(p => p.Location).ToArray();
         }
         #endregion
 
         #region DICE ROLL BUTTON
         private void btn_Roll_Click(object sender, EventArgs e)
         {
+            game.UseOxygen();
+            lbl_Oxygen.Text = game.Oxygen.ToString();
+
+            if (game.CanTurnBack &&
+                Ask(game.CurrentPlayer.Name + ", turn back toward the submarine?", "Direction"))
+            {
+                game.TurnBack();
+            }
+
             lastDiceTotal = diceManager.RollDice();
 
-            string currentPlayerName = playerNames[currentPlayer];
+            string currentPlayerName = game.CurrentPlayer.Name;
+            int steps = game.StepsFor(lastDiceTotal);
+            string message = currentPlayerName + " rolled " + lastDiceTotal + "!";
 
-            MessageBox.Show(
-                currentPlayerName + " rolled " + lastDiceTotal + "!",
-                "Dice Result"
-            );
+            if (game.CurrentPlayer.CarriedWeight > 0)
+            {
+                message += "\nCarrying " + game.CurrentPlayer.CarriedWeight + " treasure, so moves " + steps + ".";
+            }
+
+            MessageBox.Show(message, "Dice Result");
 
             // Move the current player
-            MoveCurrentPlayer(lastDiceTotal);
+            MoveCurrentPlayer(steps);
+
+            TreasureHunt();
+
+            if (game.CurrentPlayer.IsBack)
+            {
+                MessageBox.Show(currentPlayerName + " made it back to the submarine!", "Safe");
+            }
+
+            if (game.EveryoneBack || game.LastTurn)
+            {
+                EndDive();
+                return;
+            }
 
             // Switch to the next player
-            currentPlayer++;
+            game.NextTurn();
+        }
+        #endregion
 
-            if (currentPlayer >= numberOfPlayers)
+        #region START OVER
+        // Asks for the players again and deals a new game; false if cancelled
+        private bool StartNewGame()
+        {
+            setupCancelled = false;
+            SetupPlayers();
+
+            if (setupCancelled)
             {
-                currentPlayer = 0;
+                return false;
+            }
+
+            game = new Game(playerNames.Take(numberOfPlayers));
+            ResetBoardForNewDive();
+
+            Label[] scoreLabels = { player1_Score, player2_Score, player3_Score, player4_Score };
+
+            foreach (Label label in scoreLabels)
+            {
+                label.Text = "0";
+            }
+
+            btn_Roll.Enabled = true;
+            return true;
+        }
+        #endregion
+
+        #region END OF DIVE
+        private void EndDive()
+        {
+            string reason = game.EveryoneBack
+                ? "Everyone is back on the submarine."
+                : "The air ran out.";
+
+            var lines = new List<string>();
+
+            foreach (DiveResult result in game.EndDive())
+            {
+                if (result.MadeIt)
+                {
+                    int points = result.Brought.Sum(t => t.Value);
+                    lines.Add(result.Player.Name + ": brought back " + result.Brought.Count +
+                              " treasure(s), +" + points + " points (total " + result.Player.Score + ")");
+                }
+                else
+                {
+                    lines.Add(result.Player.Name + ": did not make it back, lost " + result.Brought.Count + " treasure(s)");
+                }
+            }
+
+            ShowScores();
+
+            string summary = reason + "\n\n" + string.Join("\n", lines);
+
+            if (game.IsLastDive)
+            {
+                btn_Roll.Enabled = false;
+                MessageBox.Show(summary, "Dive " + game.DiveNumber + " Over");
+                ShowWinner();
+                return;
+            }
+
+            MessageBox.Show(summary, "Dive " + game.DiveNumber + " Over");
+
+            game.StartNextDive();
+            ResetBoardForNewDive();
+
+            MessageBox.Show(
+                "Dive " + game.DiveNumber + " of " + Game.TotalDives + " begins.\n" +
+                game.CurrentPlayer.Name + " goes first.",
+                "Next Dive");
+        }
+
+        // Announces the winner and lists every player's final score
+        private void ShowWinner()
+        {
+            List<Player> winners = game.Winners();
+
+            string headline = winners.Count == 1
+                ? winners[0].Name + " wins the game!"
+                : "It's a draw between " + string.Join(" and ", winners.Select(p => p.Name)) + "!";
+
+            var lines = new List<string>();
+            List<Player> standings = game.Standings();
+
+            for (int i = 0; i < standings.Count; i++)
+            {
+                Player player = standings[i];
+                lines.Add((i + 1) + ". " + player.Name + ": " + player.Score + " points, " +
+                          player.Kept.Count + " treasure(s)");
+            }
+
+            var startOver = new TaskDialogButton("Start Over");
+            var page = new TaskDialogPage
+            {
+                Caption = "Game Over",
+                Heading = headline,
+                Text = "Final scores:\n" + string.Join("\n", lines),
+                Buttons = { startOver, TaskDialogButton.Close },
+                AllowCancel = true
+            };
+
+            // Cancelling the player questions brings this popup back
+            while (TaskDialog.ShowDialog(this, page) == startOver)
+            {
+                if (StartNewGame())
+                {
+                    return;
+                }
+            }
+        }
+
+        // Puts the pieces back on the submarine and redraws the shorter line
+        private void ResetBoardForNewDive()
+        {
+            Panel[] panels = GetPlayerPanels();
+
+            // All four, in case the last game had more players than this one
+            for (int i = 0; i < panels.Length; i++)
+            {
+                panels[i].Location = startSpots[i];
+            }
+
+            for (int i = 0; i < boardTiles.Length; i++)
+            {
+                boardTiles[i].Visible = i < game.BoardLength;
+
+                if (i < game.BoardLength)
+                {
+                    ShowTile(i + 1);
+                }
+            }
+
+            lbl_Oxygen.Text = game.Oxygen.ToString();
+        }
+
+        private void ShowScores()
+        {
+            Label[] labels = { player1_Score, player2_Score, player3_Score, player4_Score };
+
+            for (int i = 0; i < game.Players.Count; i++)
+            {
+                labels[i].Text = game.Players[i].Score.ToString();
             }
         }
         #endregion
+
+        #region TREASURE HUNT
+        private void TreasureHunt()
+        {
+            Player player = game.CurrentPlayer;
+            int position = player.Position;
+
+            // Nothing to pick up or drop on the submarine
+            if (position == 0)
+            {
+                return;
+            }
+
+            Treasure? treasure = game.TreasureAt(position);
+
+            if (treasure != null)
+            {
+                string what = treasure.IsStack
+                    ? "stack of " + treasure.Parts.Count + " sunken treasures"
+                    : shapeNames[treasure.Level - 1] + " treasure";
+
+                if (Ask($"{player.Name}, pick up this {what}?", "Treasure"))
+                {
+                    game.PickUpTreasure();
+                    ShowTile(position);
+                }
+
+                return;
+            }
+
+            // On a blank tile: offer to drop one treasure, asking once per shape
+            foreach (var group in player.Treasures.GroupBy(t => t.Level).ToList())
+            {
+                if (Ask($"{player.Name}, drop a {shapeNames[group.Key - 1]} treasure here?", "Treasure"))
+                {
+                    game.DropTreasure(group.Last());
+                    ShowTile(position);
+                    return;
+                }
+            }
+        }
+
+        private static bool Ask(string question, string title)
+        {
+            return MessageBox.Show(
+                question,
+                title,
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            ) == DialogResult.Yes;
+        }
+
+        // Shows the shape on a tile, or an empty outline if it is blank
+        private void ShowTile(int position)
+        {
+            PictureBox tile = boardTiles[position - 1];
+            Treasure? treasure = game.TreasureAt(position);
+
+            tile.Image = treasure == null ? null : ImageFor(treasure);
+            tile.BorderStyle = treasure == null ? BorderStyle.FixedSingle : BorderStyle.None;
+        }
+        #endregion
+
+        // A stack looks like the deepest shape with its size written on it
+        private Image? ImageFor(Treasure treasure)
+        {
+            if (!treasure.IsStack)
+            {
+                return levelImages[treasure.Level - 1];
+            }
+
+            Image? baseImage = levelImages[3];
+
+            if (baseImage == null)
+            {
+                return null;
+            }
+
+            var picture = new Bitmap(baseImage);
+
+            string label = "x" + treasure.Parts.Count;
+
+            using (Graphics g = Graphics.FromImage(picture))
+            {
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+
+                // Shrink the text until it fits inside the shape
+                float size = picture.Height / 2f;
+                Font font = new Font("Segoe UI", size, FontStyle.Bold, GraphicsUnit.Pixel);
+
+                while (size > 6 && g.MeasureString(label, font).Width > picture.Width * 0.7f)
+                {
+                    font.Dispose();
+                    size -= 2;
+                    font = new Font("Segoe UI", size, FontStyle.Bold, GraphicsUnit.Pixel);
+                }
+
+                var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+                g.DrawString(label, font, Brushes.White,
+                    new RectangleF(0, 0, picture.Width, picture.Height), format);
+                font.Dispose();
+            }
+
+            return picture;
+        }
 
         #region PLAYER SETUP
         private void SetupPlayers()
@@ -165,6 +447,12 @@ namespace Deep_Sea_Adventure
                 hexagon_1, hexagon_2, hexagon_3, hexagon_4,
                 hexagon_5, hexagon_6, hexagon_7, hexagon_8
             };
+
+            // Remember each shape so it can be put back after a drop
+            for (int level = 0; level < 4; level++)
+            {
+                levelImages[level] = boardTiles[level * 8].Image;
+            }
         }
         #endregion
 
@@ -196,48 +484,15 @@ namespace Deep_Sea_Adventure
         {
             Panel[] players = GetPlayerPanels();
 
-            int currentPosition = playerPositions[currentPlayer];
+            game.MoveCurrentPlayer(steps);
 
-            int movementCount = 0;
-
-            while (movementCount < steps)
-            {
-                currentPosition++;
-
-                // Check if another player occupies this tile
-                bool occupied = false;
-
-                for (int i = 0; i < numberOfPlayers; i++)
-                {
-                    if (i != currentPlayer &&
-                        playerPositions[i] == currentPosition)
-                    {
-                        occupied = true;
-                        break;
-                    }
-                }
-
-                // Occupied tiles do not count as movement
-                if (!occupied)
-                {
-                    movementCount++;
-                }
-
-                // Stop at the deepest tile
-                if (currentPosition >= 32)
-                {
-                    currentPosition = 32;
-                    break;
-                }
-            }
-
-            // Save the player's new position
-            playerPositions[currentPlayer] = currentPosition;
+            int currentPlayer = game.CurrentPlayerIndex;
+            int currentPosition = game.CurrentPlayer.Position;
 
             // Move the player's panel
             if (currentPosition == 0)
             {
-                players[currentPlayer].Location = submarine.Location;
+                players[currentPlayer].Location = startSpots[currentPlayer];
             }
             else
             {
