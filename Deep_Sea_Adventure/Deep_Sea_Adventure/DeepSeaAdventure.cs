@@ -189,23 +189,64 @@ namespace Deep_Sea_Adventure
                           player.Kept.Count + " treasure(s)");
             }
 
+            SaveFinalScores();
+
+            var leaderboard = new TaskDialogButton("Leaderboard");
             var startOver = new TaskDialogButton("Start Over");
             var page = new TaskDialogPage
             {
                 Caption = "Game Over",
                 Heading = headline,
                 Text = "Final scores:\n" + string.Join("\n", lines),
-                Buttons = { startOver, TaskDialogButton.Close },
+                Buttons = { leaderboard, startOver, TaskDialogButton.Close },
                 AllowCancel = true
             };
 
-            // Cancelling the player questions brings this popup back
-            while (TaskDialog.ShowDialog(this, page) == startOver)
+            // The popup comes back after the leaderboard or cancelled player questions
+            while (true)
             {
-                if (StartNewGame())
+                TaskDialogButton choice = TaskDialog.ShowDialog(this, page);
+
+                if (choice == leaderboard)
+                {
+                    ShowLeaderboard();
+                }
+                else if (choice != startOver || StartNewGame())
                 {
                     return;
                 }
+            }
+        }
+
+        private void ShowLeaderboard()
+        {
+            try
+            {
+                using var form = new LeaderboardForm(SavedScores.Scores);
+                form.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("The leaderboard could not be opened.\n" + ex.Message, "Leaderboard",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        // Saves every player's final score to the database
+        private void SaveFinalScores()
+        {
+            try
+            {
+                foreach (Player player in game.Players)
+                {
+                    SavedScores.WriteScore(new SavedScores.UserScore { Name = player.Name, Score = player.Score });
+                }
+            }
+            catch (Exception ex)
+            {
+                // A database problem should not stop the game from finishing
+                MessageBox.Show("The scores could not be saved.\n" + ex.Message, "Save Scores",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -421,6 +462,10 @@ namespace Deep_Sea_Adventure
             lbl_Username2.Text = playerNames[1];
             lbl_Username3.Text = numberOfPlayers >= 3 ? playerNames[2] : "";
             lbl_Username4.Text = numberOfPlayers >= 4 ? playerNames[3] : "";
+
+            // Only show score rows for seats that are playing
+            player3_Score.Visible = numberOfPlayers >= 3;
+            player4_Score.Visible = numberOfPlayers >= 4;
 
             // Display player names
             lbl_Player1.Text = playerNames[0];

@@ -23,9 +23,11 @@ namespace Deep_Sea_Adventure
 			connection.Open();
 			using var cmdCreate = connection.CreateCommand();
 			cmdCreate.CommandText = """
-				CREATE TABLE IF NOT EXISTS Scores (
-					Name TEXT PRIMARY KEY,
-					Score INTEGER NOT NULL
+				CREATE TABLE IF NOT EXISTS GameHistory (
+					Id INTEGER PRIMARY KEY AUTOINCREMENT,
+					Name TEXT NOT NULL,
+					Score INTEGER NOT NULL,
+					Played TEXT NOT NULL
 				);
 				""";
 			cmdCreate.ExecuteNonQuery();
@@ -44,11 +46,12 @@ namespace Deep_Sea_Adventure
 			connection.Open();
 			using var cmdWrite = connection.CreateCommand();
 			cmdWrite.CommandText = """
-				DELETE FROM Scores WHERE Name = $name;
-				INSERT INTO Scores VALUES ($name, $score);
+				INSERT INTO GameHistory (Name, Score, Played)
+				VALUES ($name, $score, $played);
 				""";
 			cmdWrite.Parameters.AddWithValue("name", score.Name);
 			cmdWrite.Parameters.AddWithValue("score", score.Score);
+			cmdWrite.Parameters.AddWithValue("played", DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
 			cmdWrite.ExecuteNonQuery();
 			connection.Close();
 
@@ -60,13 +63,14 @@ namespace Deep_Sea_Adventure
 			connection.Open();
 			using var cmdInitScores = connection.CreateCommand();
 			cmdInitScores.CommandText = """
-				SELECT * FROM Scores;
+				SELECT Name, Score, Played FROM GameHistory
+				ORDER BY Id;
 				""";
 			var reader = cmdInitScores.ExecuteReader();
 			_scores = new List<UserScore>();
 			while (reader.Read())
 			{
-				_scores.Add(new UserScore() { Name = reader.GetString(0), Score = reader.GetInt32(1) });
+				_scores.Add(new UserScore() { Name = reader.GetString(0), Score = reader.GetInt32(1), Played = reader.GetString(2) });
 			}
 			reader.Close();
 			connection.Close();
@@ -76,6 +80,8 @@ namespace Deep_Sea_Adventure
 		{
 			public required string Name { get; set; }
 			public required int Score { get; set; }
+			// When the game was saved; filled in when the score is read back
+			public string Played { get; set; } = "";
 		}
 	}
 }

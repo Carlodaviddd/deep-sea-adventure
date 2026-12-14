@@ -93,7 +93,6 @@
             picture1 = new PictureBox();
             lbl_Player1 = new Label();
             submarine = new PictureBox();
-            button1 = new Button();
             panel1.SuspendLayout();
             panel4.SuspendLayout();
             mainPanel.SuspendLayout();
@@ -157,7 +156,6 @@
             // panel4
             // 
             panel4.Controls.Add(mainPanel);
-            panel4.Controls.Add(button1);
             panel4.Dock = DockStyle.Fill;
             panel4.Location = new Point(0, 0);
             panel4.Name = "panel4";
@@ -221,11 +219,11 @@
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label9.ForeColor = Color.MidnightBlue;
-            label9.Location = new Point(46, 306);
+            label9.Location = new Point(30, 306);
             label9.Name = "label9";
-            label9.Size = new Size(130, 28);
+            label9.Size = new Size(145, 28);
             label9.TabIndex = 0;
-            label9.Text = "Oxgen Level:";
+            label9.Text = "Oxygen Level:";
             label9.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lbl_Oxygen
@@ -916,17 +914,6 @@
             submarine.TabIndex = 0;
             submarine.TabStop = false;
             // 
-            // button1
-            // 
-            button1.BackColor = Color.Aquamarine;
-            button1.Font = new Font("Lucida Console", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(947, 174);
-            button1.Name = "button1";
-            button1.Size = new Size(125, 42);
-            button1.TabIndex = 7;
-            button1.Text = "Roll";
-            button1.UseVisualStyleBackColor = false;
-            // 
             // DeepSeaAdventure
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1057,14 +1044,6 @@
         private PictureBox picture1;
         private Label lbl_Player1;
         private PictureBox submarine;
-        private Button button1;
-        private Panel panel8;
-        private PictureBox pictureBox8;
-        private Label label6;
-        private Panel panel6;
-        private PictureBox pictureBox5;
-        private Label label4;
-        private Panel panel14;
         private Label label9;
         private Label lbl_Oxygen;
     }
