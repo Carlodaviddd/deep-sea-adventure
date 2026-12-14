@@ -10,13 +10,15 @@ A simple **Deep Sea Adventure** game developed using **C#** and **Windows Form**
 
 ## Technologies
 - C#
-- .Net
+- .NET 9
 - SQLite
 - Window Forms
 
 ## How to Run
+Requires Windows and the .NET 9 SDK.
+
 1. Clone this repository.
-2. Open Visual Studio 2022 (recommended) or later or any C# IDE.
+2. Open Visual Studio 2022 or later.
 3. Go to **File → Open → Project/Solution**.
-4. Select the `.slnx` file and open it.
-5. Build and run the project
+4. Select `Deep_Sea_Adventure/Deep_Sea_Adventure.sln` and open it.
+5. Press **F5** to build and run.

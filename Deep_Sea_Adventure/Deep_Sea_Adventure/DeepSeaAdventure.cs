@@ -463,6 +463,10 @@ namespace Deep_Sea_Adventure
             lbl_Username3.Text = numberOfPlayers >= 3 ? playerNames[2] : "";
             lbl_Username4.Text = numberOfPlayers >= 4 ? playerNames[3] : "";
 
+            // Only show score rows for seats that are playing
+            player3_Score.Visible = numberOfPlayers >= 3;
+            player4_Score.Visible = numberOfPlayers >= 4;
+
             // Display player names
             lbl_Player1.Text = playerNames[0];
             lbl_Player2.Text = numberOfPlayers >= 2 ? playerNames[1] : "";
