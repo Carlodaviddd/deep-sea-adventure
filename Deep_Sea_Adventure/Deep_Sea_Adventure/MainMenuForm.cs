@@ -40,6 +40,13 @@ namespace Deep_Sea_Adventure
             // The menu comes back when the game window is closed
             Hide();
             game.ShowDialog();
+
+            if (game.ExitRequested)
+            {
+                Close();
+                return;
+            }
+
             Show();
         }
 

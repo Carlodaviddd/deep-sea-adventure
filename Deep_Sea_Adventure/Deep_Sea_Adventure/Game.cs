@@ -215,6 +215,30 @@ namespace Deep_Sea_Adventure
             return players.Where(p => Compare(p, best) == 0).ToList();
         }
 
+        // How a tie on points was broken: the closest rival and the treasure level
+        // that decided it. Null if the points differ or the game is a draw
+        public (Player Rival, int Level)? TieBreak()
+        {
+            List<Player> order = Standings();
+            Player first = order[0];
+            Player second = order[1];
+
+            if (first.Score != second.Score)
+            {
+                return null;
+            }
+
+            for (int level = 4; level >= 1; level--)
+            {
+                if (first.Kept.Count(t => t.Level == level) > second.Kept.Count(t => t.Level == level))
+                {
+                    return (second, level);
+                }
+            }
+
+            return null;
+        }
+
         // Positive if a ranks above b, 0 if they are completely tied
         private static int Compare(Player a, Player b)
         {
