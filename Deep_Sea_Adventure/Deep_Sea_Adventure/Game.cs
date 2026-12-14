@@ -88,6 +88,7 @@ namespace Deep_Sea_Adventure
         public void MoveCurrentPlayer(int steps)
         {
             int position = CurrentPlayer.Position;
+            int destination = position;
             int movementCount = 0;
 
             int direction = CurrentPlayer.TurnedBack ? -1 : 1;
@@ -99,25 +100,25 @@ namespace Deep_Sea_Adventure
                 // Reached the submarine, no exact roll needed
                 if (position <= 0)
                 {
-                    position = 0;
+                    destination = 0;
                     break;
                 }
 
-                // Occupied tiles do not count as movement
+                // Past the last tile, the rest of the roll is lost
+                if (position > LastTile)
+                {
+                    break;
+                }
+
+                // Occupied tiles do not count as movement, and nobody can stop on one
                 if (!IsOccupied(position))
                 {
+                    destination = position;
                     movementCount++;
-                }
-
-                // Stop at the deepest tile
-                if (position >= LastTile)
-                {
-                    position = LastTile;
-                    break;
                 }
             }
 
-            CurrentPlayer.Position = position;
+            CurrentPlayer.Position = destination;
 
             if (CurrentPlayer.IsBack && !returnOrder.Contains(CurrentPlayer))
             {
