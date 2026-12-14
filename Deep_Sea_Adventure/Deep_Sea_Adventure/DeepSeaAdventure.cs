@@ -28,6 +28,12 @@ namespace Deep_Sea_Adventure
         private readonly Image?[] levelImages = new Image?[4];
         #endregion
 
+        // True if the player questions were cancelled, so there is no game to show
+        public bool SetupCancelled => setupCancelled;
+
+        // True after Close on the Game Over popup, so the menu closes too
+        public bool ExitRequested { get; private set; }
+
         #region CONSTRUCTOR
         public DeepSeaAdventure()
         {
@@ -38,7 +44,6 @@ namespace Deep_Sea_Adventure
 
             if (setupCancelled)
             {
-                this.Load += (s, e) => this.Close();
                 return;
             }
 
@@ -179,6 +184,15 @@ namespace Deep_Sea_Adventure
                 ? winners[0].Name + " wins the game!"
                 : "It's a draw between " + string.Join(" and ", winners.Select(p => p.Name)) + "!";
 
+            // Explains a win between players with the same points
+            string tieNote = "";
+
+            if (game.TieBreak() is { } tie)
+            {
+                tieNote = "Tied on " + winners[0].Score + " points. " + winners[0].Name + " has more " +
+                          shapeNames[tie.Level - 1] + " treasures than " + tie.Rival.Name + ".\n\n";
+            }
+
             var lines = new List<string>();
             List<Player> standings = game.Standings();
 
@@ -197,7 +211,7 @@ namespace Deep_Sea_Adventure
             {
                 Caption = "Game Over",
                 Heading = headline,
-                Text = "Final scores:\n" + string.Join("\n", lines),
+                Text = tieNote + "Final scores:\n" + string.Join("\n", lines),
                 Buttons = { leaderboard, startOver, TaskDialogButton.Close },
                 AllowCancel = true
             };
@@ -210,6 +224,12 @@ namespace Deep_Sea_Adventure
                 if (choice == leaderboard)
                 {
                     ShowLeaderboard();
+                }
+                else if (choice == TaskDialogButton.Close)
+                {
+                    ExitRequested = true;
+                    Close();
+                    return;
                 }
                 else if (choice != startOver || StartNewGame())
                 {
@@ -253,12 +273,10 @@ namespace Deep_Sea_Adventure
         // Puts the pieces back on the submarine and redraws the shorter line
         private void ResetBoardForNewDive()
         {
-            Panel[] panels = GetPlayerPanels();
-
             // All four, in case the last game had more players than this one
-            for (int i = 0; i < panels.Length; i++)
+            for (int i = 0; i < GetPlayerPanels().Length; i++)
             {
-                panels[i].Location = startSpots[i];
+                PlacePiece(i, 0);
             }
 
             for (int i = 0; i < boardTiles.Length; i++)
@@ -309,6 +327,7 @@ namespace Deep_Sea_Adventure
                 {
                     game.PickUpTreasure();
                     ShowTile(position);
+                    StandOnTile(position);
                 }
 
                 return;
@@ -321,6 +340,7 @@ namespace Deep_Sea_Adventure
                 {
                     game.DropTreasure(group.Last());
                     ShowTile(position);
+                    StandOnTile(position);
                     return;
                 }
             }
@@ -336,59 +356,107 @@ namespace Deep_Sea_Adventure
             ) == DialogResult.Yes;
         }
 
-        // Shows the shape on a tile, or an empty outline if it is blank
+        // Shows the treasure on a tile, or the outline of the one that was there
         private void ShowTile(int position)
         {
             PictureBox tile = boardTiles[position - 1];
             Treasure? treasure = game.TreasureAt(position);
 
-            tile.Image = treasure == null ? null : ImageFor(treasure);
-            tile.BorderStyle = treasure == null ? BorderStyle.FixedSingle : BorderStyle.None;
+            if (treasure != null)
+            {
+                tile.Image = ImageFor(treasure);
+            }
+            else if (tile.Image != null)
+            {
+                tile.Image = OutlineOf(tile.Image);
+            }
+
+            tile.Invalidate(true);
         }
         #endregion
 
-        // A stack looks like the deepest shape with its size written on it
+        #region TILE PICTURES
         private Image? ImageFor(Treasure treasure)
         {
-            if (!treasure.IsStack)
+            return treasure.IsStack ? StackImage(treasure) : levelImages[treasure.Level - 1];
+        }
+
+        // A stack is drawn with the shape of each treasure that was lost
+        private Image StackImage(Treasure stack)
+        {
+            var picture = new Bitmap(200, 200);
+            var parts = stack.Parts.OrderBy(t => t.Level).ToList();
+
+            // One fills the tile, two sit side by side, three make a pile
+            int size = parts.Count == 1 ? 200 : 100;
+            Point[] spots = parts.Count switch
             {
-                return levelImages[treasure.Level - 1];
-            }
+                1 => new[] { new Point(0, 0) },
+                2 => new[] { new Point(0, 50), new Point(100, 50) },
+                _ => new[] { new Point(50, 0), new Point(0, 100), new Point(100, 100) }
+            };
 
-            Image? baseImage = levelImages[3];
+            using Graphics g = Graphics.FromImage(picture);
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
 
-            if (baseImage == null)
+            for (int i = 0; i < parts.Count; i++)
             {
-                return null;
-            }
+                Image? shape = levelImages[parts[i].Level - 1];
 
-            var picture = new Bitmap(baseImage);
-
-            string label = "x" + treasure.Parts.Count;
-
-            using (Graphics g = Graphics.FromImage(picture))
-            {
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
-
-                // Shrink the text until it fits inside the shape
-                float size = picture.Height / 2f;
-                Font font = new Font("Segoe UI", size, FontStyle.Bold, GraphicsUnit.Pixel);
-
-                while (size > 6 && g.MeasureString(label, font).Width > picture.Width * 0.7f)
+                if (shape != null)
                 {
-                    font.Dispose();
-                    size -= 2;
-                    font = new Font("Segoe UI", size, FontStyle.Bold, GraphicsUnit.Pixel);
+                    g.DrawImage(shape, FitInside(shape, new Rectangle(spots[i], new Size(size, size))));
                 }
-
-                var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                g.DrawString(label, font, Brushes.White,
-                    new RectangleF(0, 0, picture.Width, picture.Height), format);
-                font.Dispose();
             }
 
             return picture;
         }
+
+        // Traces the edge of a picture, leaving the inside see-through
+        private static Image OutlineOf(Image image)
+        {
+            const int Side = 100;
+            const int Thickness = 2;
+
+            using var filled = new Bitmap(Side, Side);
+
+            using (Graphics g = Graphics.FromImage(filled))
+            {
+                g.DrawImage(image, FitInside(image, new Rectangle(0, 0, Side, Side)));
+            }
+
+            bool Solid(int x, int y) =>
+                x >= 0 && y >= 0 && x < Side && y < Side && filled.GetPixel(x, y).A > 128;
+
+            var outline = new Bitmap(Side, Side);
+
+            for (int x = 0; x < Side; x++)
+            {
+                for (int y = 0; y < Side; y++)
+                {
+                    // A solid pixel close to a see-through one is on the edge
+                    if (Solid(x, y) &&
+                        (!Solid(x - Thickness, y) || !Solid(x + Thickness, y) ||
+                         !Solid(x, y - Thickness) || !Solid(x, y + Thickness)))
+                    {
+                        outline.SetPixel(x, y, Color.MidnightBlue);
+                    }
+                }
+            }
+
+            return outline;
+        }
+
+        // The largest area with the picture's proportions, centred in the box
+        private static Rectangle FitInside(Image image, Rectangle box)
+        {
+            float scale = Math.Min((float)box.Width / image.Width, (float)box.Height / image.Height);
+            int width = (int)(image.Width * scale);
+            int height = (int)(image.Height * scale);
+
+            return new Rectangle(box.X + (box.Width - width) / 2, box.Y + (box.Height - height) / 2, width, height);
+        }
+        #endregion
 
         #region PLAYER SETUP
         private void SetupPlayers()
@@ -463,9 +531,11 @@ namespace Deep_Sea_Adventure
             lbl_Username3.Text = numberOfPlayers >= 3 ? playerNames[2] : "";
             lbl_Username4.Text = numberOfPlayers >= 4 ? playerNames[3] : "";
 
-            // Only show score rows for seats that are playing
+            // Only show score rows and divers for seats that are playing
             player3_Score.Visible = numberOfPlayers >= 3;
             player4_Score.Visible = numberOfPlayers >= 4;
+            picture_Player3.Visible = numberOfPlayers >= 3;
+            picture_Player4.Visible = numberOfPlayers >= 4;
 
             // Display player names
             lbl_Player1.Text = playerNames[0];
@@ -527,25 +597,34 @@ namespace Deep_Sea_Adventure
         #region PLAYER MOVEMENT
         private void MoveCurrentPlayer(int steps)
         {
-            Panel[] players = GetPlayerPanels();
-
+            int from = game.CurrentPlayer.Position;
             game.MoveCurrentPlayer(steps);
 
-            int currentPlayer = game.CurrentPlayerIndex;
-            int currentPosition = game.CurrentPlayer.Position;
-
-            // Move the player's panel
-            if (currentPosition == 0)
+            // A diver who cannot move stays as they are
+            if (game.CurrentPlayer.Position != from)
             {
-                players[currentPlayer].Location = startSpots[currentPlayer];
+                PlacePiece(game.CurrentPlayerIndex, game.CurrentPlayer.Position);
             }
-            else
-            {
-                players[currentPlayer].Location =
-                    boardTiles[currentPosition - 1].Location;
-            }
+        }
 
-            players[currentPlayer].BringToFront();
+        // Puts a diver in the water. Position 0 is the submarine
+        private void PlacePiece(int index, int position)
+        {
+            Panel piece = GetPlayerPanels()[index];
+
+            piece.Parent = mainPanel;
+            piece.Location = position == 0 ? startSpots[index] : boardTiles[position - 1].Location;
+
+            piece.BringToFront();
+        }
+
+        // After a pick up or drop, the diver is drawn inside the tile so it shows
+        // through them. A transparent control only shows what its parent draws
+        private void StandOnTile(int position)
+        {
+            Panel piece = GetPlayerPanels()[game.CurrentPlayerIndex];
+            piece.Parent = boardTiles[position - 1];
+            piece.Location = Point.Empty;
         }
         #endregion
     }

@@ -24,6 +24,9 @@ namespace Deep_Sea_Adventure
         // Who took the first turn of the current dive
         private int diveStarterIndex = 0;
 
+        // First diver back on the latest dive where anyone made it
+        private Player? firstBack;
+
         // Position of the last tile; blank tiles are removed between dives
         private int LastTile => board.Count;
 
@@ -88,6 +91,7 @@ namespace Deep_Sea_Adventure
         public void MoveCurrentPlayer(int steps)
         {
             int position = CurrentPlayer.Position;
+            int destination = position;
             int movementCount = 0;
 
             int direction = CurrentPlayer.TurnedBack ? -1 : 1;
@@ -99,25 +103,25 @@ namespace Deep_Sea_Adventure
                 // Reached the submarine, no exact roll needed
                 if (position <= 0)
                 {
-                    position = 0;
+                    destination = 0;
                     break;
                 }
 
-                // Occupied tiles do not count as movement
+                // Past the last tile, the rest of the roll is lost
+                if (position > LastTile)
+                {
+                    break;
+                }
+
+                // Occupied tiles do not count as movement, and nobody can stop on one
                 if (!IsOccupied(position))
                 {
+                    destination = position;
                     movementCount++;
-                }
-
-                // Stop at the deepest tile
-                if (position >= LastTile)
-                {
-                    position = LastTile;
-                    break;
                 }
             }
 
-            CurrentPlayer.Position = position;
+            CurrentPlayer.Position = destination;
 
             if (CurrentPlayer.IsBack && !returnOrder.Contains(CurrentPlayer))
             {
@@ -211,6 +215,30 @@ namespace Deep_Sea_Adventure
             return players.Where(p => Compare(p, best) == 0).ToList();
         }
 
+        // How a tie on points was broken: the closest rival and the treasure level
+        // that decided it. Null if the points differ or the game is a draw
+        public (Player Rival, int Level)? TieBreak()
+        {
+            List<Player> order = Standings();
+            Player first = order[0];
+            Player second = order[1];
+
+            if (first.Score != second.Score)
+            {
+                return null;
+            }
+
+            for (int level = 4; level >= 1; level--)
+            {
+                if (first.Kept.Count(t => t.Level == level) > second.Kept.Count(t => t.Level == level))
+                {
+                    return (second, level);
+                }
+            }
+
+            return null;
+        }
+
         // Positive if a ranks above b, 0 if they are completely tied
         private static int Compare(Player a, Player b)
         {
@@ -252,10 +280,16 @@ namespace Deep_Sea_Adventure
             LastTurn = false;
             DiveNumber++;
 
-            // If nobody made it back, the same player starts again
+            // The last diver back starts. If nobody made it back, the start goes
+            // to whoever was first back the last time anyone made it
             if (returnOrder.Count > 0)
             {
                 diveStarterIndex = players.IndexOf(returnOrder[^1]);
+                firstBack = returnOrder[0];
+            }
+            else if (firstBack != null)
+            {
+                diveStarterIndex = players.IndexOf(firstBack);
             }
 
             returnOrder.Clear();
