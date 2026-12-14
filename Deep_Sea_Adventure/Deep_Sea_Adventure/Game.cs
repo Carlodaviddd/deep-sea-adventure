@@ -24,6 +24,9 @@ namespace Deep_Sea_Adventure
         // Who took the first turn of the current dive
         private int diveStarterIndex = 0;
 
+        // First diver back on the latest dive where anyone made it
+        private Player? firstBack;
+
         // Position of the last tile; blank tiles are removed between dives
         private int LastTile => board.Count;
 
@@ -253,10 +256,16 @@ namespace Deep_Sea_Adventure
             LastTurn = false;
             DiveNumber++;
 
-            // If nobody made it back, the same player starts again
+            // The last diver back starts. If nobody made it back, the start goes
+            // to whoever was first back the last time anyone made it
             if (returnOrder.Count > 0)
             {
                 diveStarterIndex = players.IndexOf(returnOrder[^1]);
+                firstBack = returnOrder[0];
+            }
+            else if (firstBack != null)
+            {
+                diveStarterIndex = players.IndexOf(firstBack);
             }
 
             returnOrder.Clear();
