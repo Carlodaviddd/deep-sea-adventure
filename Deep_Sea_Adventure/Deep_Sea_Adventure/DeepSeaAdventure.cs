@@ -191,23 +191,44 @@ namespace Deep_Sea_Adventure
 
             SaveFinalScores();
 
+            var leaderboard = new TaskDialogButton("Leaderboard");
             var startOver = new TaskDialogButton("Start Over");
             var page = new TaskDialogPage
             {
                 Caption = "Game Over",
                 Heading = headline,
                 Text = "Final scores:\n" + string.Join("\n", lines),
-                Buttons = { startOver, TaskDialogButton.Close },
+                Buttons = { leaderboard, startOver, TaskDialogButton.Close },
                 AllowCancel = true
             };
 
-            // Cancelling the player questions brings this popup back
-            while (TaskDialog.ShowDialog(this, page) == startOver)
+            // The popup comes back after the leaderboard or cancelled player questions
+            while (true)
             {
-                if (StartNewGame())
+                TaskDialogButton choice = TaskDialog.ShowDialog(this, page);
+
+                if (choice == leaderboard)
+                {
+                    ShowLeaderboard();
+                }
+                else if (choice != startOver || StartNewGame())
                 {
                     return;
                 }
+            }
+        }
+
+        private void ShowLeaderboard()
+        {
+            try
+            {
+                using var form = new LeaderboardForm(SavedScores.Scores);
+                form.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("The leaderboard could not be opened.\n" + ex.Message, "Leaderboard",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
