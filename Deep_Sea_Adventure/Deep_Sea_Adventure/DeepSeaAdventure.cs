@@ -189,6 +189,8 @@ namespace Deep_Sea_Adventure
                           player.Kept.Count + " treasure(s)");
             }
 
+            SaveFinalScores();
+
             var startOver = new TaskDialogButton("Start Over");
             var page = new TaskDialogPage
             {
@@ -206,6 +208,24 @@ namespace Deep_Sea_Adventure
                 {
                     return;
                 }
+            }
+        }
+
+        // Saves every player's final score to the database
+        private void SaveFinalScores()
+        {
+            try
+            {
+                foreach (Player player in game.Players)
+                {
+                    SavedScores.WriteScore(new SavedScores.UserScore { Name = player.Name, Score = player.Score });
+                }
+            }
+            catch (Exception ex)
+            {
+                // A database problem should not stop the game from finishing
+                MessageBox.Show("The scores could not be saved.\n" + ex.Message, "Save Scores",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
