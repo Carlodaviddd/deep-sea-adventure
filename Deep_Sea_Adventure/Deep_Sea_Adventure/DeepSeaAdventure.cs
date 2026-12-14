@@ -28,6 +28,9 @@ namespace Deep_Sea_Adventure
         private readonly Image?[] levelImages = new Image?[4];
         #endregion
 
+        // True if the player questions were cancelled, so there is no game to show
+        public bool SetupCancelled => setupCancelled;
+
         #region CONSTRUCTOR
         public DeepSeaAdventure()
         {
@@ -38,7 +41,6 @@ namespace Deep_Sea_Adventure
 
             if (setupCancelled)
             {
-                this.Load += (s, e) => this.Close();
                 return;
             }
 
